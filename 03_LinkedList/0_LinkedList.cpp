@@ -38,5 +38,7 @@ int main()
     cout << node2->next << endl;
     cout << node2->next->data << endl;
     cout << node2->next->next->data <<endl;
+
+    cout<<sizeof(node2);
     return 0;
 }
