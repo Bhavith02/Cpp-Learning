@@ -21,6 +21,18 @@ class Node{
     }
 };
 
+Node* convertArrToLL(vector<int>& arr)
+{
+    Node* head = new Node(arr[0]);
+    Node* mover = head;
+    for(int i=1; i<arr.size(); i++)
+    {
+        Node* temp = new Node(arr[i]);
+        mover = mover->next = temp;
+    }
+    return head;
+}
+
 int main()
 {
     vector<int> arr = {11,12,13,14,15};
@@ -38,7 +50,10 @@ int main()
     cout << node2->next << endl;
     cout << node2->next->data << endl;
     cout << node2->next->next->data <<endl;
+    cout<<sizeof(node2)<<endl;
 
-    cout<<sizeof(node2);
+    Node* head = convertArrToLL(arr);
+    cout<<head->data<<",";
+    cout<<head->next->data<<endl;
     return 0;
 }
